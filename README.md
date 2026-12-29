@@ -78,8 +78,8 @@ java -jar denali-invoice/build/libs/denali-invoice-0.0.1.jar
 - 严禁将真实数据库口令、第三方 `clientSecret`、AK/SK 或服务器地址账密写入仓库。
 - 本地 `.env` 文件及 `denali-invoice/libs/*.jar` 已被 `.gitignore` 忽略。
 
-## 许可证说明
+## 许可证
 
-第三方前端依赖位于 `denali-invoice/src/main/resources/static/vendors/`，遵循各自原有许可证（目录内附带了对应 LICENSE 文件）。
+本项目基于 [Apache License 2.0](LICENSE) 开源。
 
-本项目自身的开源许可证（如 Apache-2.0 / MIT）需由代码版权所有方确认后补充根目录 `LICENSE` 文件。第三方财税平台的接口文档与 SDK 版权归原供应商所有，未包含在本仓库中。
+第三方前端依赖位于 `denali-invoice/src/main/resources/static/vendors/`，遵循各自原有许可证（目录内附带了对应 LICENSE 文件）。第三方财税平台的接口文档与 SDK 版权归原供应商所有，未包含在本仓库中。
