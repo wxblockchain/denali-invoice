@@ -13,7 +13,6 @@ import com.fapiao.neon.param.in.InvoiceInspectionParamBody;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.Lists;
-import com.wxbc.base.util.JsonUtil;
 import com.wxbc.denali.invoice.bean.ExceptionResultEnum;
 import com.wxbc.denali.invoice.bean.constants.OcrConstants;
 import com.wxbc.denali.invoice.bean.entity.OcrRecordEntity;
@@ -30,9 +29,10 @@ import com.wxbc.denali.invoice.bean.response.invoice.*;
 import com.wxbc.denali.invoice.mapper.AccessMapper;
 import com.wxbc.denali.invoice.mapper.InvoiceMapper;
 import com.wxbc.denali.invoice.util.InvoiceTypeUtil;
+import com.wxbc.denali.invoice.util.JsonUtil;
 import com.wxbc.denali.invoice.util.LocalDateUtil;
 import com.wxbc.denali.vo.reponse.InvoiceCheckResponse;
-import com.wxbc.wave.WaveId;
+import cn.hutool.core.util.IdUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.MediaType;
@@ -84,9 +84,6 @@ public class InvoiceService {
 
     @Autowired
     private AsyncService asyncService;
-
-    @Autowired
-    private WaveId waveId;
 
     @Transactional(rollbackFor = Exception.class)
     public Response<InvoiceCheckResponse> check(InvoiceCheckRequest request){
@@ -478,7 +475,7 @@ public class InvoiceService {
     }
 
     public Long asyncOcr(InvoiceHeheOcrRequest req) {
-        long id = waveId.nextId();
+        long id = IdUtil.getSnowflake().nextId();
         OcrRecordEntity entity = new OcrRecordEntity();
         entity.setId(id);
         entity.setInvoiceData("");

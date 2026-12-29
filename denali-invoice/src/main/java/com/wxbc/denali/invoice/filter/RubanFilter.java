@@ -3,7 +3,7 @@ package com.wxbc.denali.invoice.filter;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.wxbc.base.util.JsonUtil;
+import com.wxbc.denali.invoice.util.JsonUtil;
 import com.wxbc.denali.vo.Response;
 import com.wxbc.denali.vo.ReturnCode;
 import com.wxbc.denali.invoice.bean.RubanAccount;

@@ -1,6 +1,6 @@
 package com.wxbc.denali.invoice.controller;
 
-import com.wxbc.base.util.JsonUtil;
+import com.wxbc.denali.invoice.util.JsonUtil;
 import com.wxbc.denali.vo.Response;
 import com.wxbc.denali.vo.reponse.InvoiceOcrRes;
 import com.wxbc.denali.vo.request.*;

@@ -19,6 +19,7 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
     implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-log4j2'
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.1.1'
 
@@ -53,19 +54,13 @@ dependencies {
     compile group: 'io.dropwizard.metrics', name: 'metrics-core', version: '4.0.5'
 
     compile 'io.micrometer:micrometer-registry-prometheus'
-    compile 'com.wxbc:custom.config.crypto:0.1.0'
     implementation 'cn.hutool:hutool-all:5.7.13'
 
-
-    compile fileTree(dir:'libs',include:['*.jar'])
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'commons-codec:commons-codec:1.11'
+    implementation 'com.google.guava:guava:20.0'
 
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-
-    // ruban-client
-    implementation 'com.wxbc.ruban:basic-client:0.0.3'
-    implementation 'com.wxbc:wx-context:0.0.5'
-
-    compile "com.wxbc:wave-client:0.1.4"
 }
 
 jar{

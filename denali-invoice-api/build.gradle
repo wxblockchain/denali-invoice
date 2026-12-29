@@ -8,10 +8,8 @@ version '0.1.2'
 dependencies {
     api 'org.springframework.boot:spring-boot-starter-web'
 
-    api 'com.wxbc:framework.common.definition:0.2.1'
-
     //swagger
-    api 'io.springfox:springfox-swagger2'
+    api 'io.springfox:springfox-swagger2:2.9.2'
 
     //validation 2.3.x后需要引入
     api 'org.springframework.boot:spring-boot-starter-validation'

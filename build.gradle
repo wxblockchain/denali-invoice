@@ -45,7 +45,7 @@ subprojects {
 
     dependencyManagement {
         imports {
-            mavenBom 'com.wxbc:wx-parent:0.0.1'
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
         }
 
         resolutionStrategy {

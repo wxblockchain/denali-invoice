@@ -11,22 +11,22 @@ import org.springframework.stereotype.Component;
 @RefreshScope
 public class NacosConfigPara {
 
-    @Value("${denali.invoice.clientId}")
+    @Value("${denali.invoice.clientId:}")
     private String clientId;
 
-    @Value("${denali.invoice.secret}")
+    @Value("${denali.invoice.secret:}")
     private String secret;
 
-    @Value("${denali.hehe.ocr.url}")
+    @Value("${denali.hehe.ocr.url:}")
     private String ocrUrl;
 
-    @Value("${denali.hehe.chk.url}")
+    @Value("${denali.hehe.chk.url:}")
     private String chkUrl;
 
-    @Value("${denali.hehe.appId}")
+    @Value("${denali.hehe.appId:}")
     private String appId;
 
-    @Value("${denali.hehe.secretCode}")
+    @Value("${denali.hehe.secretCode:}")
     private String secretCode;
 
     @Value("${ocr.wait.retry.count:3}")
