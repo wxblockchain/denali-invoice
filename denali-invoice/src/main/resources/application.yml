@@ -1,0 +1,103 @@
+server:
+  port: 9089
+  servlet:
+      contextPath: /
+      session:
+        timeout: 1D
+  compression:
+    enabled: false
+    mime-types: application/json
+
+spring:
+  application:
+    name: denali-invoice
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${nacos-discovery-enabled:false}
+        server-addr: ${nacos-server-addr:127.0.0.1:8848}
+        namespace: ${nacos-namespace:}
+        cluster-name: ${nacos-cluster:DEFAULT}
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+    mode: HTML5
+    prefix: classpath:/templates/
+    suffix: .html
+  resources:
+    chain:
+      html-application-cache: true
+      enabled: true
+      strategy:
+        content:
+          enabled: true
+          paths: /**
+    cache:
+      cachecontrol:
+        no-cache: false
+        no-store: false
+        max-age: 7d
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://127.0.0.1:3306/denali_invoice?characterEncoding=utf-8&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: com.mysql.jdbc.Driver
+  tomcat:
+    test-on-borrow: true
+    validation-query: SELECT 1
+    validation-interval: 30000
+  session:
+    timeout: 1D
+  servlet:
+    multipart:
+      max-file-size: 5MB
+
+security:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:}
+  remember-me:
+    key: ${REMEMBER_ME_KEY:}
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    'org.springframework.web': INFO
+    'com.wxbc.denali.invoice': INFO
+    'com.wxbc.denali.invoice.mapper': DEBUG
+
+wx:
+  denali:
+    invoice-check:
+      key:
+        size: 64
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${endPointInclude:health,metrics,prometheus}
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    web:
+      server:
+        auto-time-requests: false
+
+ruban:
+  server:
+    url: ${ruban-server-url:http://127.0.0.1:8899}
+    register:
+      name: Denali
+      path: /openapi/v1/denali-service/**
+
+feign:
+  compression:
+    request:
+      enabled: false
+    response:
+      enabled: false

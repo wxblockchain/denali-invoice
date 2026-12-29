@@ -1,0 +1,81 @@
+apply plugin: 'java'
+apply plugin: 'eclipse'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'io.spring.dependency-management'
+
+group = 'com.wxbc.denali.invoice'
+sourceCompatibility = '1.8'
+targetCompatibility = 1.8
+
+//dependencyManagement {
+//    imports {
+//        mavenBom 'org.springframework.cloud:spring-cloud-dependencies:Finchley.RELEASE'
+//    }
+//}
+
+dependencies {
+    implementation project(':denali-invoice-api')
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.1.1'
+
+    compile group: 'com.alibaba.cloud', name: 'spring-cloud-alibaba-nacos-config', version: '2.1.1.RELEASE'
+    compile group: 'com.alibaba.cloud', name: 'spring-cloud-starter-alibaba-nacos-discovery', version: '2.1.1.RELEASE'
+
+    annotationProcessor 'org.projectlombok:lombok:1.18.2'
+    compileOnly 'org.projectlombok:lombok:1.18.2'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.2'
+    testCompileOnly 'org.projectlombok:lombok:1.18.2'
+
+	// https://mvnrepository.com/artifact/mysql/mysql-connector-java
+	compile group: 'mysql', name: 'mysql-connector-java', version: '8.0.17'
+
+	// https://mvnrepository.com/artifact/org.apache.httpcomponents/httpclient
+	compile (group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5.10')
+
+    compile 'io.springfox:springfox-swagger2:2.9.2'
+    compile 'io.springfox:springfox-swagger-ui:2.9.2'
+    compile "io.springfox:springfox-bean-validators:2.9.2"
+
+    // https://mvnrepository.com/artifact/com.squareup.okhttp3/okhttp
+    compile group: 'com.squareup.okhttp3', name: 'okhttp', version: '3.9.1'
+
+    // https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
+    compile group: 'org.apache.commons', name: 'commons-lang3', version: '3.9'
+
+    // https://mvnrepository.com/artifact/com.alibaba/fastjson
+    compile group: 'com.alibaba', name: 'fastjson', version: '1.2.62'
+
+    // https://mvnrepository.com/artifact/io.dropwizard.metrics/metrics-core
+    compile group: 'io.dropwizard.metrics', name: 'metrics-core', version: '4.0.5'
+
+    compile 'io.micrometer:micrometer-registry-prometheus'
+    compile 'com.wxbc:custom.config.crypto:0.1.0'
+    implementation 'cn.hutool:hutool-all:5.7.13'
+
+
+    compile fileTree(dir:'libs',include:['*.jar'])
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+    // ruban-client
+    implementation 'com.wxbc.ruban:basic-client:0.0.3'
+    implementation 'com.wxbc:wx-context:0.0.5'
+
+    compile "com.wxbc:wave-client:0.1.4"
+}
+
+jar{
+    enabled = false
+}
+
+configurations{
+    all*.exclude module : 'spring-boot-starter-logging'
+}
+
+bootJar{
+    enabled = true
+}

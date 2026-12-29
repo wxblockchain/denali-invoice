@@ -1,0 +1,56 @@
+buildscript {
+    ext {
+        springBootVersion = '2.3.8.RELEASE'
+    }
+    repositories {
+        maven {
+            url "${repo_path}"
+        }
+    }
+    dependencies {
+	    classpath "io.spring.gradle:dependency-management-plugin:1.0.4.RELEASE"
+        classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+    }
+}
+
+group 'com.wxbc.denali'
+version '0.0.1'
+
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'idea'
+    apply plugin: 'io.spring.dependency-management'
+
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+
+    ext['log4j2.version'] = '2.16.0'
+
+    jar {
+        enabled = true
+    }
+
+    [compileJava,compileTestJava,javadoc]*.options*.encoding = 'UTF-8'
+
+    repositories {
+        maven {
+            url "${repo_path}"
+        }
+    }
+
+    configurations{
+        all*.exclude module : 'spring-boot-starter-logging'
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom 'com.wxbc:wx-parent:0.0.1'
+        }
+
+        resolutionStrategy {
+            cacheChangingModulesFor 0, 'seconds'
+        }
+
+    }
+}

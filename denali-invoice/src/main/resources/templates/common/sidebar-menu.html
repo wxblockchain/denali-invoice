@@ -1,0 +1,31 @@
+<!-- sidebar menu -->
+<div id="sidebar-menu" class="main_menu_side hidden-print main_menu" xmlns:th="http://www.w3.org/1999/xhtml">
+    <div class="menu_section">
+        <h3>Menu</h3>
+        <ul class="nav side-menu">
+            <li><a><i class="fa fa-home"></i> Home <span class="fa fa-chevron-down"></span></a>
+                <ul class="nav child_menu">
+                    <li><a th:href="@{/statistics/index}">Dashboard</a></li>
+                </ul>
+            </li>
+            <li><a><i class="fa fa-edit"></i> Key <span class="fa fa-chevron-down"></span></a>
+                <ul class="nav child_menu">
+                    <li><a th:href="@{/access/index}">Key List</a></li>
+                </ul>
+            </li>
+            <!--<li><a><i class="fa fa-edit"></i> Statistics <span class="fa fa-chevron-down"></span></a>-->
+                <!--<ul class="nav child_menu">-->
+                    <!--<li><a th:href="@{/statistics/daily/list}">Daily List</a></li>-->
+                    <!--<li><a th:href="@{/statistics/monthly/list}">Monthly List</a></li>-->
+                    <!--<li><a th:href="@{/statistics/yearly/list}">Yearly List</a></li>-->
+                <!--</ul>-->
+            <!--</li>-->
+            <li><a><i class="fa fa-edit"></i> Test <span class="fa fa-chevron-down"></span></a>
+                <ul class="nav child_menu">
+                    <li><a th:href="@{/test/index}">Invoice Check Test</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- /sidebar menu -->

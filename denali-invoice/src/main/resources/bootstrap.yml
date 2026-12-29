@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        enabled: ${nacos-config-enabled:false}
+        server-addr: ${nacos-server-addr:127.0.0.1:8848}
+        namespace: ${nacos-namespace:}
+        group: ${nacos-group:DEFAULT_GROUP}
+        cluster-name: ${nacos-cluster:DEFAULT}
+        file-extension: ${nacos-file-extension:properties}
+
+wxbc:
+  custom:
+    crypto:
+      enabled: ${crypto-enabled:false}
+      prefix: '{ENC}'
+      password: ${crypto-password:}
